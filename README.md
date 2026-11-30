@@ -1342,3 +1342,4 @@ The evaluation script and the dataloader are designed to be scalable and can han
 - [VIBE_CODER_FINAL_BOSS - comma video compression challenge writeup](https://comma-writeup.pages.dev/) by [@BradyMeighan](https://github.com/BradyMeighan)
 - [kitchen sink - comma compression writeup](https://github.com/user-attachments/files/27357161/kitchen-sink.html) by [@valtterivalo](https://github.com/valtterivalo)
 - [Compressing What the Evaluator Can See](https://github.com/SajayR/comma_video_compression_challenge/blob/cce857392701e73861ad513d34906faba523f719/submissions/qrepro/README.md) by [@SajayR](https://github.com/SajayR)
+- [comma.ai Video Compression Challenge](https://areyanr.github.io/Portfolio/comma/) by [@AreyanR](https://github.com/AreyanR)
