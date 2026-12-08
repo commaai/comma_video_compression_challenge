@@ -1,0 +1,15 @@
+NOTICE AND ATTRIBUTION
+
+This submission packs an online-trained integer neural entropy model together with earlier
+public submissions' components. Nothing in the frame-reconstruction path is new:
+
+PR #157 "darskkaa_dz" (darskkaa) - used unchanged, byte-identical sections in archive.zip:
+  the 600 semantic token maps (sha256 bb4e302a...ac40), the renderer (12,141 B) and the
+  pose carrier (4,248 B) sections, dz_render/dz_dither/dz_motion/dz_bitcoder and the render loop.
+PR #156 "tcm_ctxmix" (Jenil133, MIT) - TCM context-mixing coder; here a modified integer C
+  implementation (tcm_row/tcm_row.c) with a row-level API and an extra mixer input.
+Lineage credits carried by #157/#156: #151, #152, #153, #150, #148, #146, #141, #140, #135, #133, #130.
+
+New in this submission: a zero-weight integer CNN trained online while the token stream is
+decoded (no model parameters in the archive), a deterministic integer training path, and the
+CPU/GPU co-decoding driver. License: MIT. Vendored files retain their original notices.
