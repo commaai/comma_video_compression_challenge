@@ -64,7 +64,7 @@ git clone https://github.com/commaai/comma_video_compression_challenge.git && cd
 
 Install dependencies
 ```
-sudo apt-get update && sudo apt-get install -y git-lfs ffmpeg  # Linux
+sudo apt-get update && sudo apt-get install -y git-lfs ffmpeg zip unzip  # Linux
 brew install git-lfs ffmpeg                                    # (or) macOS (with Homebrew)
 git lfs install && git lfs pull
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -94,7 +94,7 @@ Evaluate
 bash evaluate.sh --submission-dir ./submissions/my_submission --device cpu  # cpu|cuda|mps
 ```
 
-If everything worked as expected, this should producce a `report.txt` file with this content:
+If everything worked as expected, this should produce a `report.txt` file with this content:
 ```
 === Evaluation config ===
   batch_size: 16
