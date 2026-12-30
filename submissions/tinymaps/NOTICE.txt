@@ -1,0 +1,69 @@
+CREDITS
+
+This entry builds on the ideas and code of many earlier entries. All of them were submitted to the challenge's
+repository, which is under the MIT License below.
+
+- #160 darskkaa_nx by darskkaa: code_lane restructures and extends its map coder, which was itself built on #156 and
+  #158, and which added small networks on the processor (code_lane/small.h).
+- #157 darskkaa_dz by darskkaa: dz_dither.py, pixels chosen so that shrinking the frame gives the painted picture back,
+  and dz_motion.py, the first frame of a pair made by moving the second.
+- #156 tcm_ctxmix by Jenil133: The context mixing coder for the class maps, and the numbers in code_lane/tables.h.
+- #158 tcm_online_nn by wzqvip: The row-by-row version of that coder. #158 also trained a network while decoding first.
+  I had the same idea before I read #158. My submission trains three networks, each about 13 times larger than #158's,
+  and they practice on made-up roads before the first map.
+- #154 darskkaa_mc by darskkaa: The last map moved over the road plane.
+- #143 editable_semantic_tokens by tinkererlife: Changing the class maps on purpose, one pixel or a pair at a time, where
+  that lowers the score.
+- #130 semantic-pose-HPAC_CPR1 by fesalfayed: The form of the painter: dilated blocks on the classes and the position in
+  the picture.
+- #86 jas0xf_adversarial_neural_representation by jas0xf: The painter and the learned coder for class maps that #130
+  built on.
+- #53 mask2mask and #55 quantizr by Quantizr: Class maps in the archive, and a small network that makes the frames from
+  them.
+- Older work carried by these: #153, #152, #151, #150, #148, #146, #141, #140, #135, #133.
+
+
+WHAT THIS ENTRY ADDS
+
+In the decoder:
+
+- Three larger networks on the GPU that learn while decoding: gpunet.py, live.py, code_lane/link.h.
+- GPU kernels that make their training faster: kernels.py.
+- Made-up roads they practice on first: dreams.py.
+- #156's vehicle tracking, extended to follow each vehicle back up to 12 maps instead of two and allow for it growing or
+  shrinking: code_lane/vehicles.h.
+- Lane lines drawn from a model of the road, which the archive holds in 68 bytes: code_lane/road.h.
+- A painter with under half of #160's weights, whose six blocks share one matrix: drawnet.py.
+- The painter's weights and the motion numbers guessed by several predictors at once, weighted by how well each has
+  done: packed.py.
+- Brightness boxes in place of the brightness grids of #160: packed.py, dz_motion.py.
+- 624 bytes of the painter hidden in the maps and motion numbers: packed.py.
+
+In how the archive was made:
+
+- The painter and the maps were trained together.
+- Fixes to the maps were tested in groups, and only the groups that paid off were kept.
+- The motion of the maps was chosen by the size of the whole file, not by the best match.
+
+
+MIT License
+
+Copyright (c) 2026 comma.ai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
